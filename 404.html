@@ -9,27 +9,16 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/favicon.ico" sizes="32x32">
   <link rel="stylesheet" href="assets/css/style.css">
-  <style>
-    .err-page .eyebrow { justify-content: center; }
-    .err-page .eyebrow::before { display: none; }
-  </style>
 </head>
 <body>
-  <div class="backdrop" aria-hidden="true">
-    <span class="blob blob-1"></span>
-    <span class="blob blob-2"></span>
-    <span class="blob blob-3"></span>
-  </div>
   <main class="err-page">
-    <div>
-      <p class="eyebrow">Error · 404</p>
-      <p class="err-code" aria-hidden="true">4<em>0</em>4</p>
-      <h1>This page wandered off.</h1>
-      <p>The link may be old or mistyped — but everything worth seeing is one click away.</p>
-      <a class="btn btn-primary" href="/">
-        Back to the homepage
-        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-      </a>
+    <div class="container">
+      <div class="err-page-inner">
+        <p class="eyebrow">Error · 404</p>
+        <h1>Page not found.</h1>
+        <p>The link may be old or mistyped. Everything worth seeing is one click away.</p>
+        <p class="err-action"><a class="btn btn-solid" href="/">Back to the homepage <span class="arr" aria-hidden="true">→</span></a></p>
+      </div>
     </div>
   </main>
 </body>
