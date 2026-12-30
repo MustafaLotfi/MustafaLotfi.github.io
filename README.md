@@ -53,7 +53,7 @@ Just `index.html`, one stylesheet, one small script, and self-hosted fonts + med
 | Contributions list | `index.html` → "Contributions" block in `#view-projects` |
 | Course info + video lectures | `index.html` → `#view-courses` |
 | Articles | `index.html` → `#view-articles` (see below) |
-| Email address | `index.html` → `#view-contact` (link + `data-copy`), header/footer links |
+| Email address | `index.html` → `#view-contact` (link + `data-copy`), hero and footer links |
 | Résumé | replace `assets/docs/Mostafa-Lotfi-Resume.pdf` |
 | Colours, type, spacing | CSS custom properties in `:root` at the top of `assets/css/style.css` |
 | Social preview image | `assets/img/og-image.jpg` (1200×630) |

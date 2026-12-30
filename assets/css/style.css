@@ -52,7 +52,7 @@
 /* ---------- 3. Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
 html.dialog-open { overflow: hidden; }
 body {
   min-height: 100vh;

@@ -32,13 +32,15 @@
   let current = null;
   let ticking = false;
 
+  const isView = name => Object.prototype.hasOwnProperty.call(views, name);
+  const hashName = () => location.hash.replace(/^#\/?/, '').toLowerCase();
   const viewFromHash = () => {
-    const name = location.hash.replace(/^#\/?/, '').toLowerCase();
-    return Object.prototype.hasOwnProperty.call(views, name) ? name : firstView;
+    const name = hashName();
+    return isView(name) ? name : firstView;
   };
 
   function showView(name, { focus = false } = {}) {
-    if (!views[name]) name = firstView;
+    if (!isView(name)) name = firstView;
     if (current !== name) {
       Object.keys(views).forEach(key => views[key].classList.toggle('is-active', key === name));
       links.forEach(link => {
@@ -58,7 +60,7 @@
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
       const name = link.dataset.viewLink;
-      if (!views[name]) return;
+      if (!isView(name)) return;
       event.preventDefault();
       const same = current === name;
       if (location.hash !== '#' + name) history.pushState({ view: name }, '', '#' + name);
@@ -72,8 +74,25 @@
     });
   });
 
-  window.addEventListener('popstate', () => showView(viewFromHash(), { focus: true }));
-  window.addEventListener('hashchange', () => showView(viewFromHash(), { focus: true }));
+  // Back / forward or a hash edit. Hashes that are not views (such as #main from the
+  // skip link) are in-page anchors, so leave the current view alone.
+  const onLocationChange = () => {
+    const name = hashName();
+    if (name && !isView(name)) return;
+    showView(name || firstView, { focus: true });
+  };
+  window.addEventListener('popstate', onLocationChange);
+  window.addEventListener('hashchange', onLocationChange);
+
+  const skipLink = $('.skip-link');
+  if (skipLink) {
+    skipLink.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      window.scrollTo(0, 0);
+      if (mainEl) mainEl.focus({ preventScroll: true });
+    });
+  }
 
   showView(viewFromHash());
   // a deep link such as /#projects makes the browser scroll to the anchor before the
@@ -159,7 +178,7 @@
       if (opener) { opener.focus({ preventScroll: true }); opener = null; }
     });
   }
-  // Without <dialog> support the link simply opens the MP4 in a new tab.
+  // Without <dialog> support the link simply opens the MP4.
 
   /* ---------- Footer year ---------- */
   const yearEl = $('#year');
